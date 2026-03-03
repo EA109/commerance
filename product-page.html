@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Wireless Headphones - Shop Now</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            margin: 0;
+            padding: 0;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 0;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 24px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 700;
+            color: #667eea;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        .cart-icon {
+            position: relative;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cart-icon:hover {
+            transform: scale(1.2);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ff6b6b;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* Breadcrumbs */
+        .breadcrumb {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding: 15px 20px;
+            background: white;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .breadcrumb a {
+            color: #667eea;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .breadcrumb a:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+
+        .breadcrumb span {
+            color: #999;
+        }
+
+        /* Main Product Section */
+        .product-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+            margin-bottom: 50px;
+        }
+
+        /* Image Carousel */
+        .carousel-container {
+            position: relative;
+        }
+
+        .main-image {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 12px;
+            cursor: zoom-in;
+            transition: transform 0.3s ease;
+            background: #f0f0f0;
+        }
+
+        .main-image:hover {
+            transform: scale(1.05);
+        }
+
+        .carousel-controls {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .carousel-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .carousel-btn:hover {
+            background: #764ba2;
+            transform: scale(1.1);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .carousel-btn:active {
+            transform: scale(0.95);
+        }
+
+        .thumbnail-gallery {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+
+        .thumbnail {
+            width: 80px;
+            height: 80px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            object-fit: cover;
+            transition: all 0.3s ease;
+        }
+
+        .thumbnail:hover,
+        .thumbnail.active {
+            border-color: #667eea;
+            transform: scale(1.05);
+        }
+
+        /* Zoom Modal */
+        .zoom-modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .zoom-modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .zoom-image-container {
+            position: relative;
+            max-width: 90%;
+            max-height: 90%;
+        }
+
+        .zoom-image {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            cursor: zoom-out;
+        }
+
+        .close-zoom {
+            position: absolute;
+            top: -35px;
+            right: 0;
+            color: white;
+            font-size: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .close-zoom:hover {
+            transform: rotate(90deg) scale(1.2);
+        }
+
+        /* Product Details */
+        .product-details {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .product-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #1a1a1a;
+            line-height: 1.2;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .stars {
+            color: #ffc107;
+            font-size: 18px;
+            letter-spacing: 2px;
+        }
+
+        .rating-count {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .price-section {
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .price {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .current-price {
+            font-size: 36px;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .original-price {
+            font-size: 24px;
+            color: #999;
+            text-decoration: line-through;
+        }
+
+        .discount-badge {
+            background: #ff6b6b;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .stock-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .stock-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #4CAF50;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .stock-indicator.low {
+            background: #ff9800;
+        }
+
+        .stock-indicator.out {
+            background: #f44336;
+        }
+
+        .product-description {
+            color: #555;
+            margin-bottom: 25px;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .feature {
+            display: flex;
+            gap: 10px;
+        }
+
+        .feature-icon {
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .feature-text {
+            font-size: 13px;
+            color: #666;
+        }
+
+        /* Product Options */
+        .product-options {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .option-group {
+            margin-bottom: 20px;
+        }
+
+        .option-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .option-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .option-values {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .option-btn {
+            padding: 8px 16px;
+            border: 2px solid #ddd;
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .option-btn:hover {
+            border-color: #667eea;
+            color: #667eea;
+        }
+
+        .option-btn.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .quantity-label {
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .quantity-input {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .quantity-btn {
+            background: #f0f0f0;
+            border: none;
+            width: 35px;
+            height: 35px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .quantity-btn:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .quantity-input input {
+            border: none;
+            width: 50px;
+            text-align: center;
+            font-weight: 600;
+            outline: none;
+        }
+
+        /* Warranty & Guarantee */
+        .warranty-section {
+            background: linear-gradient(135deg, #f0f4ff 0%, #f5e6ff 100%);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+        }
+
+        .warranty-title {
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .warranty-content {
+            font-size: 13px;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .warranty-content li {
+            margin-bottom: 5px;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(102, 126, 234, 0.1) !important;
+            width: 100% !important;
+            margin: 0 !important;
+            margin-top: auto;
+            padding: 40px 30px !important;
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-start;
+            gap: 50px;
+            flex-wrap: wrap;
+            border-top: 2px solid rgba(102, 126, 234, 0.3);
+            border-radius: 0 !important;
+            flex-shrink: 0;
+        }
+
+        .footer-section {
+            color: #333;
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .footer-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #667eea;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 8px;
+        }
+
+        .footer-links a {
+            color: #666;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #667eea;
+        }
+
+        .footer-bottom {
+            width: 100%;
+            text-align: center;
+            border-top: 1px solid rgba(102, 126, 234, 0.2);
+            padding-top: 20px;
+            color: #666;
+            font-size: 14px;
+            margin-top: 30px;
+        }
+
+        /* Add to Cart Button */
+        .add-to-cart-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .add-to-cart-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+        }
+
+        .add-to-cart-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .add-to-cart-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .add-to-cart-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .add-to-cart-btn span {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .wishlist-btn {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+            padding: 14px 30px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .wishlist-btn:hover {
+            background: #667eea;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        /* Reviews Section */
+        .reviews-section {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: #1a1a1a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 2px;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .review-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 0%);
+            padding: 25px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(102, 126, 234, 0.1);
+            cursor: pointer;
+        }
+
+        .review-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.15);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .review-card:hover .review-author {
+            color: #fff;
+        }
+
+        .review-card:hover .review-date {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .review-rating {
+            color: #ffc107;
+            font-size: 16px;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .review-text {
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .review-author {
+            font-weight: 600;
+            font-size: 14px;
+            color: #333;
+            transition: color 0.3s ease;
+        }
+
+        .review-date {
+            font-size: 12px;
+            color: #999;
+            transition: color 0.3s ease;
+        }
+
+        .review-verified {
+            display: inline-block;
+            background: #4CAF50;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+
+        /* Related Products Carousel */
+        .related-section {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+        }
+
+        .carousel-wrapper {
+            position: relative;
+        }
+
+        .products-carousel {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            overflow: hidden;
+        }
+
+        .product-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid #eee;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(102, 126, 234, 0.15);
+            border-color: #667eea;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            background: #e0e0e0;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.1);
+        }
+
+        .product-info {
+            padding: 15px;
+        }
+
+        .product-name {
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 8px;
+            color: #333;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .product-price {
+            color: #667eea;
+            font-weight: 700;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .quick-view-btn {
+            width: 100%;
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 8px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .quick-view-btn:hover {
+            background: #764ba2;
+            transform: scale(1.05);
+        }
+
+        .carousel-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 25px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .product-section {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                padding: 20px;
+            }
+
+            .product-title {
+                font-size: 24px;
+            }
+
+            .current-price {
+                font-size: 28px;
+            }
+
+            .main-image {
+                height: 350px;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .products-carousel {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+
+            .add-to-cart-btn,
+            .wishlist-btn {
+                width: 100%;
+            }
+
+            .price {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .option-values {
+                flex-direction: column;
+            }
+
+            .option-btn {
+                width: 100%;
+            }
+
+            .nav-links {
+                gap: 15px;
+                flex-wrap: wrap;
+            }
+
+            footer {
+                gap: 30px !important;
+                flex-wrap: wrap;
+            }
+
+            .footer-section {
+                flex: 1 1 calc(50% - 15px) !important;
+                min-width: 150px !important;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 10px;
+            }
+
+            .product-section,
+            .reviews-section,
+            .related-section {
+                padding: 15px;
+                border-radius: 10px;
+            }
+
+            .product-title {
+                font-size: 20px;
+            }
+
+            .current-price {
+                font-size: 24px;
+            }
+
+            .section-title {
+                font-size: 22px;
+            }
+
+            .main-image {
+                height: 250px;
+            }
+
+            .products-carousel {
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+                gap: 10px;
+            }
+
+            header h1 {
+                font-size: 18px;
+            }
+
+            .main-content {
+                padding: 10px;
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 20px !important;
+                padding: 30px 15px !important;
+            }
+
+            .footer-section {
+                flex: 1 1 100% !important;
+                min-width: 100% !important;
+            }
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #4CAF50;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            display: none;
+            z-index: 999;
+            animation: slideIn 0.3s ease;
+        }
+
+        .toast.show {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <a href="index.html" class="logo">🛍️ Premium Store</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#featured">Products</a></li>
+                <li><a href="index.html#features">Why Us</a></li>
+                <li><div class="cart-icon">🛒<span class="cart-count">0</span></div></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header>
+        <div class="container">
+            <h1>🛍️ Premium Product Store</h1>
+        </div>
+    </header>
+
+    <div class="main-content">
+    <!-- Breadcrumb -->
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="index.html">Home</a>
+            <span>/</span>
+            <a href="index.html#featured">Products</a>
+            <span>/</span>
+            <span>Premium Wireless Headphones</span>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Main Product Section -->
+        <section class="product-section">
+            <!-- Image Carousel -->
+            <div class="carousel-container">
+                <img id="mainImage" src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&q=80" alt="Premium Wireless Headphones" class="main-image">
+                
+                <div class="carousel-controls">
+                    <button class="carousel-btn" id="prevBtn" aria-label="Previous image">❮</button>
+                    <button class="carousel-btn" id="nextBtn" aria-label="Next image">❯</button>
+                </div>
+
+                <div class="thumbnail-gallery">
+                    <img class="thumbnail active" src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=100&q=80" alt="Thumbnail 1">
+                    <img class="thumbnail" src="https://images.unsplash.com/photo-1484704849700-f032a568e7ab?w=100&q=80" alt="Thumbnail 2">
+                    <img class="thumbnail" src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=100&q=80" alt="Thumbnail 3">
+                    <img class="thumbnail" src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=100&q=80" alt="Thumbnail 4">
+                </div>
+            </div>
+
+            <!-- Zoom Modal -->
+            <div id="zoomModal" class="zoom-modal">
+                <div class="zoom-image-container">
+                    <span class="close-zoom">&times;</span>
+                    <img id="zoomImage" class="zoom-image" src="" alt="Zoomed image">
+                </div>
+            </div>
+
+            <!-- Product Details -->
+            <div class="product-details">
+                <h1 class="product-title">Premium Wireless Headphones</h1>
+                
+                <div class="rating">
+                    <span class="stars">★★★★★</span>
+                    <span class="rating-count">(324 reviews)</span>
+                </div>
+
+                <div class="price-section">
+                    <div class="price">
+                        <span class="current-price">$149.99</span>
+                        <span class="original-price">$299.99</span>
+                        <span class="discount-badge">50% OFF</span>
+                    </div>
+                </div>
+
+                <div class="stock-status">
+                    <span class="stock-indicator"></span>
+                    <span>In Stock (45 available)</span>
+                </div>
+
+                <p class="product-description">
+                    Experience superior audio quality with our premium wireless headphones. Featuring active noise cancellation, 30-hour battery life, and premium comfort design. Perfect for music lovers and professionals.
+                </p>
+
+                <div class="features">
+                    <div class="feature">
+                        <span class="feature-icon">🔊</span>
+                        <span class="feature-text"><strong>Hi-Fi Audio:</strong> Premium sound quality</span>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">🔋</span>
+                        <span class="feature-text"><strong>30H Battery:</strong> Long-lasting power</span>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">🎙️</span>
+                        <span class="feature-text"><strong>Noise Cancel:</strong> Active ANC tech</span>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">🌍</span>
+                        <span class="feature-text"><strong>Global Ready:</strong> Multi device</span>
+                    </div>
+                </div>
+
+                <!-- Product Options -->
+                <div class="product-options">
+                    <div class="option-group">
+                        <label class="option-label">Color</label>
+                        <div class="option-values">
+                            <button class="option-btn active" data-option="color" data-value="Black">Black</button>
+                            <button class="option-btn" data-option="color" data-value="Silver">Silver</button>
+                            <button class="option-btn" data-option="color" data-value="Gold">Gold</button>
+                            <button class="option-btn" data-option="color" data-value="Rose Gold">Rose Gold</button>
+                        </div>
+                    </div>
+                    <div class="option-group">
+                        <label class="option-label">Model</label>
+                        <div class="option-values">
+                            <button class="option-btn active" data-option="model" data-value="Standard">Standard</button>
+                            <button class="option-btn" data-option="model" data-value="Pro" style="border-color: #ffc107;">Pro +$30</button>
+                            <button class="option-btn" data-option="model" data-value="Elite" style="border-color: #ff6b6b;">Elite +$60</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quantity Selector -->
+                <div class="quantity-selector">
+                    <label class="quantity-label">Quantity:</label>
+                    <div class="quantity-input">
+                        <button class="quantity-btn" id="decreaseQty">−</button>
+                        <input type="number" id="quantityInput" value="1" min="1" max="10">
+                        <button class="quantity-btn" id="increaseQty">+</button>
+                    </div>
+                </div>
+
+                <!-- Warranty Section -->
+                <div class="warranty-section">
+                    <div class="warranty-title">🛡️ Our Guarantee</div>
+                    <ul class="warranty-content">
+                        <li>✓ 2-Year International Warranty</li>
+                        <li>✓ 30-Day Money Back Guarantee</li>
+                        <li>✓ Free Technical Support</li>
+                        <li>✓ Free Replacement Parts (1st year)</li>
+                    </ul>
+                </div>
+
+                <button class="add-to-cart-btn" id="addToCartBtn">
+                    <span>🛒 Add to Cart</span>
+                </button>
+                <button class="wishlist-btn" id="wishlistBtn">❤️ Add to Wishlist</button>
+            </div>
+        </section>
+
+        <!-- Reviews Section -->
+        <section class="reviews-section">
+            <h2 class="section-title">Customer Reviews</h2>
+            
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-rating">★★★★★</div>
+                    <p class="review-text">"Absolutely fantastic! The sound quality is incredible and the noise cancellation works perfectly. Highly recommended!"</p>
+                    <div>
+                        <span class="review-author">Sarah Johnson</span>
+                        <span class="review-verified">✓ Verified Purchase</span>
+                    </div>
+                    <div class="review-date">2 weeks ago</div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-rating">★★★★★</div>
+                    <p class="review-text">"Best headphones I've ever owned. The 30-hour battery life is a game changer. Worth every penny!"</p>
+                    <div>
+                        <span class="review-author">Michael Chen</span>
+                        <span class="review-verified">✓ Verified Purchase</span>
+                    </div>
+                    <div class="review-date">1 month ago</div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-rating">★★★★☆</div>
+                    <p class="review-text">"Great quality and comfortable to wear for extended periods. Customer service was very helpful with setup."</p>
+                    <div>
+                        <span class="review-author">Emily Rodriguez</span>
+                        <span class="review-verified">✓ Verified Purchase</span>
+                    </div>
+                    <div class="review-date">3 weeks ago</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Related Products Section -->
+        <section class="related-section">
+            <h2 class="section-title">You Might Also Like</h2>
+            
+            <div class="carousel-wrapper">
+                <div class="products-carousel">
+                    <div class="product-card">
+                        <img class="product-image" src="https://images.unsplash.com/photo-1484704849700-f032a568e7ab?w=300&q=80" alt="Wireless Speaker">
+                        <div class="product-info">
+                            <div class="product-name">Wireless Speaker Pro</div>
+                            <div class="product-price">$79.99</div>
+                            <button class="quick-view-btn">Quick View</button>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <img class="product-image" src="https://images.unsplash.com/photo-1487215078519-e21cc028cb29?w=300&q=80" alt="Phone Case">
+                        <div class="product-info">
+                            <div class="product-name">Premium Phone Case</div>
+                            <div class="product-price">$24.99</div>
+                            <button class="quick-view-btn">Quick View</button>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <img class="product-image" src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&q=80" alt="Audio Cable">
+                        <div class="product-info">
+                            <div class="product-name">Audio Cable Set</div>
+                            <div class="product-price">$19.99</div>
+                            <button class="quick-view-btn">Quick View</button>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <img class="product-image" src="https://images.unsplash.com/photo-1484704849700-f032a568e7ab?w=300&q=80" alt="Power Bank">
+                        <div class="product-info">
+                            <div class="product-name">Fast Charging Power Bank</div>
+                            <div class="product-price">$34.99</div>
+                            <button class="quick-view-btn">Quick View</button>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <img class="product-image" src="https://images.unsplash.com/photo-1487215078519-e21cc028cb29?w=300&q=80" alt="Carry Case">
+                        <div class="product-info">
+                            <div class="product-name">Premium Carry Case</div>
+                            <div class="product-price">$29.99</div>
+                            <button class="quick-view-btn">Quick View</button>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <img class="product-image" src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&q=80" alt="Screen Protector">
+                        <div class="product-info">
+                            <div class="product-name">Tempered Glass Protector</div>
+                            <div class="product-price">$14.99</div>
+                            <button class="quick-view-btn">Quick View</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-section">
+            <div class="footer-title">About Us</div>
+            <ul class="footer-links">
+                <li><a href="#">Our Story</a></li>
+                <li><a href="#">Careers</a></li>
+                <li><a href="#">Press</a></li>
+                <li><a href="#">Blog</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <div class="footer-title">Customer Service</div>
+            <ul class="footer-links">
+                <li><a href="#">Contact Us</a></li>
+                <li><a href="#">FAQs</a></li>
+                <li><a href="#">Shipping Info</a></li>
+                <li><a href="#">Track Order</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <div class="footer-title">Policies</div>
+            <ul class="footer-links">
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Terms & Conditions</a></li>
+                <li><a href="#">Returns Policy</a></li>
+                <li><a href="#">Warranty</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <div class="footer-title">Follow Us</div>
+            <ul class="footer-links">
+                <li><a href="#">Facebook</a></li>
+                <li><a href="#">Instagram</a></li>
+                <li><a href="#">Twitter</a></li>
+                <li><a href="#">YouTube</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Premium Electronics Store. All rights reserved.</p>
+            <p>Quality Products | Excellent Service | Unbeatable Prices</p>
+        </div>
+    </footer>
+
+    <script>
+        // Product Options Selection
+        const colorOptions = document.querySelectorAll('[data-option="color"]');
+        const modelOptions = document.querySelectorAll('[data-option="model"]');
+        let selectedColor = 'Black';
+        let selectedModel = 'Standard';
+        let modelPriceAddon = 0;
+
+        colorOptions.forEach(btn => {
+            btn.addEventListener('click', function() {
+                colorOptions.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                selectedColor = this.dataset.value;
+            });
+        });
+
+        modelOptions.forEach(btn => {
+            btn.addEventListener('click', function() {
+                modelOptions.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                selectedModel = this.dataset.value;
+                
+                // Update price based on model
+                if (selectedModel === 'Pro') {
+                    modelPriceAddon = 30;
+                } else if (selectedModel === 'Elite') {
+                    modelPriceAddon = 60;
+                } else {
+                    modelPriceAddon = 0;
+                }
+            });
+        });
+
+        // Quantity Selector
+        const quantityInput = document.getElementById('quantityInput');
+        const increaseBtn = document.getElementById('increaseQty');
+        const decreaseBtn = document.getElementById('decreaseQty');
+
+        increaseBtn.addEventListener('click', () => {
+            if (quantityInput.value < 10) {
+                quantityInput.value = parseInt(quantityInput.value) + 1;
+            }
+        });
+
+        decreaseBtn.addEventListener('click', () => {
+            if (quantityInput.value > 1) {
+                quantityInput.value = parseInt(quantityInput.value) - 1;
+            }
+        });
+
+        quantityInput.addEventListener('change', () => {
+            if (quantityInput.value < 1) quantityInput.value = 1;
+            if (quantityInput.value > 10) quantityInput.value = 10;
+        });
+
+        // Update Cart Count
+        function updateCartCount() {
+            const count = localStorage.getItem('cartCount') || 0;
+            document.querySelector('.cart-count').textContent = count;
+        }
+
+        updateCartCount();
+        const images = [
+            'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&q=80',
+            'https://images.unsplash.com/photo-1484704849700-f032a568e7ab?w=800&q=80',
+            'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=800&q=80',
+            'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&q=80'
+        ];
+
+        let currentImageIndex = 0;
+        const mainImage = document.getElementById('mainImage');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const thumbnails = document.querySelectorAll('.thumbnail');
+
+        // Update carousel
+        function updateCarousel(index) {
+            currentImageIndex = (index + images.length) % images.length;
+            mainImage.src = images[currentImageIndex];
+            
+            thumbnails.forEach((thumb, i) => {
+                thumb.classList.remove('active');
+                if (i === currentImageIndex) {
+                    thumb.classList.add('active');
+                }
+            });
+        }
+
+        prevBtn.addEventListener('click', () => updateCarousel(currentImageIndex - 1));
+        nextBtn.addEventListener('click', () => updateCarousel(currentImageIndex + 1));
+
+        thumbnails.forEach((thumb, index) => {
+            thumb.addEventListener('click', () => updateCarousel(index));
+        });
+
+        // Zoom Modal Logic
+        const zoomModal = document.getElementById('zoomModal');
+        const zoomImage = document.getElementById('zoomImage');
+        const closeZoom = document.querySelector('.close-zoom');
+
+        mainImage.addEventListener('click', () => {
+            zoomModal.classList.add('active');
+            zoomImage.src = images[currentImageIndex];
+        });
+
+        closeZoom.addEventListener('click', () => {
+            zoomModal.classList.remove('active');
+        });
+
+        zoomModal.addEventListener('click', (e) => {
+            if (e.target === zoomModal) {
+                zoomModal.classList.remove('active');
+            }
+        });
+
+        // Add to Cart Button with Animation
+        const addToCartBtn = document.getElementById('addToCartBtn');
+        const wishlistBtn = document.getElementById('wishlistBtn');
+        const toast = document.getElementById('toast');
+
+        function showToast(message, type = 'success') {
+            toast.textContent = message;
+            toast.style.background = type === 'success' ? '#4CAF50' : type === 'info' ? '#2196F3' : '#ff9800';
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        addToCartBtn.addEventListener('click', function() {
+            const quantity = parseInt(quantityInput.value);
+            const totalPrice = (149.99 + modelPriceAddon) * quantity;
+            const item = {
+                name: 'Premium Wireless Headphones',
+                color: selectedColor,
+                model: selectedModel,
+                quantity: quantity,
+                price: 149.99 + modelPriceAddon,
+                totalPrice: totalPrice,
+                timestamp: Date.now()
+            };
+
+            // Save to cart in localStorage
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            cart.push(item);
+            localStorage.setItem('cart', JSON.stringify(cart));
+
+            // Update cart count
+            const currentCount = parseInt(localStorage.getItem('cartCount') || 0);
+            localStorage.setItem('cartCount', currentCount + quantity);
+            updateCartCount();
+
+            showToast('✓ Added to Cart! ' + quantity + ' item(s) - $' + totalPrice.toFixed(2));
+            quantityInput.value = 1;
+            
+            // Ripple effect
+            const ripple = document.createElement('span');
+            ripple.style.position = 'absolute';
+            ripple.style.borderRadius = '50%';
+            ripple.style.background = 'rgba(255, 255, 255, 0.5)';
+            ripple.style.width = ripple.style.height = '20px';
+            ripple.style.pointerEvents = 'none';
+        });
+
+        wishlistBtn.addEventListener('click', function() {
+            let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+            const item = {
+                name: 'Premium Wireless Headphones',
+                color: selectedColor,
+                model: selectedModel,
+                price: 149.99 + modelPriceAddon
+            };
+            
+            // Check if already in wishlist
+            const exists = wishlist.some(w => w.color === selectedColor && w.model === selectedModel);
+            
+            if (!exists) {
+                wishlist.push(item);
+                localStorage.setItem('wishlist', JSON.stringify(wishlist));
+                wishlistBtn.style.color = '#ff5252';
+                wishlistBtn.style.background = '#fff';
+                showToast('❤ Added to Wishlist!');
+            } else {
+                showToast('⚠ Already in your Wishlist!', 'info');
+            }
+        });
+
+        // Keyboard Navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') updateCarousel(currentImageIndex - 1);
+            if (e.key === 'ArrowRight') updateCarousel(currentImageIndex + 1);
+            if (e.key === 'Escape') zoomModal.classList.remove('active');
+        });
+
+        // Add smooth scroll behavior
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
